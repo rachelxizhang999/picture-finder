@@ -90,7 +90,7 @@ function parseColour(words){
     else rgb=rgb.map(v=>v>128?Math.min(255,v+30):Math.max(0,v-30)); }
   return {rgb, base:words[i], mod, idx:i, label:label.join(' ')};
 }
-function words(t){return t.toLowerCase().replace(/\bgolden\b/g,'gold').replace(/[^a-z0-9\s-]/g,' ').replace(/-/g,' ').replace(/\blight(green|blue|pink)\b/,'light $1').split(/\s+/).filter(Boolean)}
+function words(t){return t.toLowerCase().replace(/\bgolden\b/g,'gold').replace(/\bginger\b/g,'orange').replace(/[^a-z0-9\s-]/g,' ').replace(/-/g,' ').replace(/\blight(green|blue|pink)\b/,'light $1').split(/\s+/).filter(Boolean)}
 
 /* ---------- Lab colour matching ---------- */
 function lab([r,g,b]){
@@ -177,7 +177,7 @@ function drawShapes(shape,count,rgb){
 
 /* ---------- photo search (Wikimedia Commons) ---------- */
 const UNSAFE = /\b(nude|naked|nudity|sex|sexual|erotic|porn|topless|bikini|lingerie|underwear|breast|breasts|genital|penis|vagina|fetish|bdsm|gore|blood|bloody|corpse|dead|death|killed|murder|wound|injur|accident|crash|crashed|wreck|wrecked|burnt|burned|fire-damaged|explosion|bomb|war|weapon|gun|riot|protest|execution|funeral|hunt|slaughter|carcass|roadkill|butcher|meat|prey|kill|attack|mating|dissect|skin|fur trade|zoo-death)\w*/i;
-const DULL = /\b(map|maps|logo|diagram|chart|sign|signs|signage|plate|interior|inside|seat|seats|ticket|timetable|schedule|route|dashboard|engine|wheel|wheels|detail|badge|emblem|plan|stamp|coin|poster|screenshot|scan|document|page|book|text|label|scrap|scrapped|abandoned|rust|rusted|rusty|damaged|graffiti|depot|garage|terminal|office|shelter|stop|station|turnaround|display|museum|toy|model|lego|park|parking|wash|lamp|lamps|railway|streetcar|streetcars|tram|scrapyard|junkyard|statue|sculpture|skull|skeleton|bone|bones|fossil|specimen|taxidermy|stuffed|mounted|herbarium|stamp|figurine|plush)\b/i;
+const DULL = /\b(map|maps|logo|diagram|chart|sign|signs|signage|plate|interior|inside|seat|seats|ticket|timetable|schedule|route|dashboard|engine|wheel|wheels|detail|badge|emblem|plan|stamp|coin|poster|screenshot|scan|document|page|book|text|label|scrap|scrapped|abandoned|rust|rusted|rusty|damaged|graffiti|depot|garage|terminal|office|shelter|stop|station|turnaround|display|museum|toy|model|lego|park|parking|wash|lamp|lamps|railway|streetcar|streetcars|tram|scrapyard|junkyard|statue|sculpture|skull|skeleton|bone|bones|fossil|specimen|taxidermy|stuffed|mounted|herbarium|stamp|figurine|plush|sweater|jumper|costume|dressed|hat|shirt|clothes|clothing|collar|leash|cage)\b/i;
 const singular = w => w.replace(/(ses|xes|ches|shes)$/,s=>s.slice(0,-2)).replace(/([^s])s$/,'$1');
 
 let job=0, list=[], pos=0, current=null, lastReq=null, fails=0;
@@ -220,7 +220,7 @@ const ALT={bus:'coach',car:'automobile',truck:'lorry',lorry:'truck',train:'locom
   forklift:'forklift truck',tractor:'farm tractor',motorbike:'motorcycle',motorcycle:'motorbike',plane:'airplane',aeroplane:'airplane',
   airplane:'aircraft',helicopter:'helicopter',taxi:'taxicab','police car':'police vehicle',ambulance:'ambulance vehicle',
   puppy:'dog',doggy:'dog',kitty:'cat',kitten:'cat',bunny:'rabbit',ducky:'duck',horsey:'horse',piggy:'pig',birdie:'bird',fishy:'fish'};
-const SYN={purple:['violet'],violet:['purple'],grey:['gray'],gray:['grey'],pink:['magenta'],green:[],blue:[],red:[],yellow:[],orange:[]};
+const SYN={purple:['violet'],violet:['purple'],grey:['gray'],gray:['grey'],pink:['magenta'],green:[],blue:[],red:[],yellow:[],orange:['ginger','tabby']};
 async function findPhotos(text,id){
   const w=words(text).filter(x=>!FILLER.has(x));
   const colour=parseColour(w);
