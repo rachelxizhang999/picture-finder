@@ -182,9 +182,11 @@ const singular = w => w.replace(/(ses|xes|ches|shes)$/,s=>s.slice(0,-2)).replace
 
 let job=0, list=[], pos=0, current=null, lastReq=null, fails=0;
 
+// words that keep adult or upsetting photos out of the search itself
+const NEG='-nude -naked -nudity -erotic -sex -sexy -porn -topless -lingerie -bikini -blood -dead -corpse -carcass -hunting -slaughter -war -weapon -gun -accident -crash';
 async function commons(q){
   const u='https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*'+
-    '&generator=search&gsrnamespace=6&gsrlimit=40&gsrsearch='+encodeURIComponent(q+' filetype:bitmap')+
+    '&generator=search&gsrnamespace=6&gsrlimit=40&gsrsearch='+encodeURIComponent(q+' filetype:bitmap '+NEG)+
     '&prop=imageinfo&iiprop=url|size|mime&iiurlwidth=960';
   const r=await fetch(u); if(!r.ok) throw new Error('search '+r.status);
   const j=await r.json();
@@ -324,6 +326,7 @@ async function go(text){
     lastReq={kind:'draw',args:[SHAPES[shapeWord],count,rainbow?null:(colour?colour.rgb:[115,45,165])]};
     drawShapes(...lastReq.args); return;
   }
+  if(UNSAFE.test(text)){ say('Let’s pick something else to look at.'); return; }
   lastReq={kind:'photo',text};
   list=[];pos=0;current=null;fails=0;
   msg.innerHTML='<div><div class="spin"></div>Looking for '+text.replace(/[&<>"']/g,'')+'…</div>';
